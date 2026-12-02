@@ -14,10 +14,19 @@ sidebar_position: 1
 
 ### 官方推荐系统 (ArmbianOS)
 
+两个镜像均基于 Ubuntu 24.04 Noble，集成 HDMI IN/OUT、双千兆网口、USB 3.0、PCIe Wi-Fi（RTL8852AE）和 NPU 驱动。[版本说明（2026.12.01-1）](https://github.com/dshanpi/ArmBianOS/releases/tag/dshanpi-a1-2026.12.01-1)
+
 | 版本 | 描述 | 下载 |
 | :--- | :--- | :--- |
-| **ArmbianOS V1.0** | **基于 Ubuntu Noble (24.04)**<br/>集成 HDMI IN/OUT、双千兆网口、USB3.0、PCIe WiFi (rtl8852ae)、NPU 等驱动。<br/>**默认账户**: `root` / `100ask` (首次启动需连接显示器设置用户) | [点击下载 (img.7z)](https://dl.100ask.net/Hardware/MPU/RK3576-DshanPi-A1/100ASK_Armbian_25.11.0-trunk_Dshanpi-a1_noble_vendor_6.1.115_gnome_desktop.img.7z)<br/>MD5: `02af1bb5fabc18b5aea7e8cc4352f10f` |
+| **GNOME 桌面版** | 使用图形桌面，支持通过 CSI3 连接 OV13850 摄像头。 | [下载桌面镜像（.img.xz）](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-2026.12.01-1/Armbian-unofficial_2026.11.30-1_Dshanpi-a1_noble_vendor_6.1.115_gnome_desktop.img.xz)<br/>SHA-256: `4f4e199077f3e251053ec3e7b9849f04392bf093fa837677a50238465451fd8d` |
+| **CLI 命令行版** | 通过终端管理开发板或部署服务。 | [下载 CLI 镜像（.img.xz）](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-2026.12.01-1/Armbian-unofficial_2026.11.30-1_Dshanpi-a1_noble_vendor_6.1.115_cli.img.xz)<br/>SHA-256: `f9583d007cb4d4a4c3c0a900676c8bb917fb351362a8f2892544d074d6f807a3` |
 | **引导固件 (Loader)** | 烧录 Armbian 系统时需配套使用的引导文件。 | [点击下载 (.bin)](https://dl.100ask.net/Hardware/MPU/RK3576-DshanPi-A1/rk3576_spl_loader_v1.09.107.bin) |
+
+:::tip Armbian 镜像备用下载
+[从百度网盘下载镜像](https://pan.baidu.com/s/1U3YbTjk5BUr7qVCCRld7yA?pwd=m423)，提取码 **`m423`**。
+:::
+
+首次登录使用 `root`，初始密码为 `1234`。按提示修改密码并创建普通用户。
 
 ### 其他系统镜像
 

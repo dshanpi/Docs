@@ -6,7 +6,7 @@ slug: /DshanPi-A1_CM5/AppDev/Camera
 
 断电后接好 OV13850 模组，再给 DshanPI A1 CM5 上电。三个摄像头接口分别是 **CSI0、CSI1、CSI3**。在开发板上打开终端，完成首次登录后按以下步骤拍照。CLI 版和 GNOME 桌面版使用相同的命令。
 
-本文使用 `dshanpi-capture`。2026.12.01-1 的两款 OV13850 测试镜像均包含该工具。若终端提示 `command not found`，先核对所用镜像。[OV13850 测试镜像与发布说明](https://github.com/dshanpi/ArmBianOS/releases/tag/dshanpi-a1-cm5-2026.12.01-1)
+配套的 Armbian 正式版镜像已内置拍照工具 `dshanpi-capture`。若终端提示 `command not found`，请核对所用镜像。[Armbian 镜像与发布说明](https://github.com/dshanpi/ArmBianOS/releases/tag/dshanpi-a1-cm5-2026.12.01-1)
 
 ## 1. 查看三个摄像头接口
 
@@ -96,7 +96,7 @@ port=CSI0
 
 ## 三路摄像头实测结果 {#cm5-实测步骤与结果}
 
-2026-12-02，在一块接有三只 OV13850 的 DshanPI A1 CM5 上逐路拍照。板端报告的 Armbian 版本为 `25.11.0-trunk.20261010.1`，内核为 `6.1.115-vendor-rk3576-dshanpi-a1-cm5`，已装有 `dshanpi-capture`。本次验证覆盖这套在用系统；2026.12.01-1 测试镜像的全新烧录和启动情况以发布页为准。
+实测使用一块接有三只 OV13850 的 DshanPI A1 CM5，在已安装 `dshanpi-capture` 的 Armbian 系统上逐路拍照。板端内核为 `6.1.115-vendor-rk3576-dshanpi-a1-cm5`。下表记录这套系统的采集结果，该版本的烧录与启动验证状态见上方发布说明。
 
 下表为实际生成的 JPEG 大小（字节）。照片大小随画面变化，复测时以能打开图片、分辨率正确为准。
 

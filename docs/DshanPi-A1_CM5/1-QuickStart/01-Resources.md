@@ -42,20 +42,20 @@ import TabItem from '@theme/TabItem';
 
 ## 2. 下载所选镜像
 
-百度网盘提取码：`jevb`。
+Armbian 的 GitHub 直链指向 `2026.12.01-1` 正式版。百度网盘提供旧版 Armbian 镜像，提取码为 `jevb`。
 
 <FirmwareTable>
 
 | 系统镜像 / 引导文件 | 下载方式 |
 | --- | --- |
-| <FirmwareName id="armbian">Armbian GNOME 桌面版</FirmwareName> | **下载方式 1：** [GitHub 直链](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.10.10-1/Armbian-unofficial_25.11.0-trunk.20261010.1_Dshanpi-a1-cm5_noble_vendor_6.1.115_gnome_desktop.img.xz)<br />**下载方式 2：** [百度网盘](https://pan.baidu.com/s/1Xo342SQDyKZb5xRiNAD-Dw?pwd=jevb) → `115_DshanPI-A1-CM5资料/03_系统固件/01_Armbian发行版系统(基于Ubuntu24.04)/`，选以 `_gnome_desktop.img.xz` 结尾的文件 |
-| <FirmwareName id="armbian-cli">Armbian CLI 命令行版</FirmwareName> | **下载方式 1：** [GitHub 直链](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.10.10-1/Armbian-unofficial_25.11.0-trunk.20261010.1_Dshanpi-a1-cm5_noble_vendor_6.1.115.img.xz)<br />**下载方式 2：** [百度网盘](https://pan.baidu.com/s/1Xo342SQDyKZb5xRiNAD-Dw?pwd=jevb) → `115_DshanPI-A1-CM5资料/03_系统固件/01_Armbian发行版系统(基于Ubuntu24.04)/`，选以 `6.1.115.img.xz` 结尾的文件 |
+| <FirmwareName id="armbian">Armbian GNOME 桌面版</FirmwareName> | **下载方式 1：** [GitHub 直链](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.12.01-1/Armbian-unofficial_2026.12.01-1_Dshanpi-a1-cm5_noble_vendor_6.1.115_gnome_desktop.img.xz)<br />**下载方式 2：** [百度网盘](https://pan.baidu.com/s/1Xo342SQDyKZb5xRiNAD-Dw?pwd=jevb) → `115_DshanPI-A1-CM5资料/03_系统固件/01_Armbian发行版系统(基于Ubuntu24.04)/`，选以 `_gnome_desktop.img.xz` 结尾的文件 |
+| <FirmwareName id="armbian-cli">Armbian CLI 命令行版</FirmwareName> | **下载方式 1：** [GitHub 直链](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.12.01-1/Armbian-unofficial_2026.12.01-1_Dshanpi-a1-cm5_noble_vendor_6.1.115_cli.img.xz)<br />**下载方式 2：** [百度网盘](https://pan.baidu.com/s/1Xo342SQDyKZb5xRiNAD-Dw?pwd=jevb) → `115_DshanPI-A1-CM5资料/03_系统固件/01_Armbian发行版系统(基于Ubuntu24.04)/`，选以 `6.1.115.img.xz` 结尾的文件 |
 | <FirmwareName id="buildroot">Buildroot 系统</FirmwareName> | **下载方式 1：** [百度网盘](https://pan.baidu.com/s/1Xo342SQDyKZb5xRiNAD-Dw?pwd=jevb)<br />进入目录：`115_DshanPI-A1-CM5资料/03_系统固件/02_Buildroot系统/`<br />下载文件：`DshanPI_A1_CM5-buildroot.zip` |
 | <FirmwareName id="cm5-loader">Loader 引导文件（刷机用）</FirmwareName> | **下载方式 1：** [百问网直链](https://dl.100ask.net/Hardware/MPU/RK3576-DshanPi-A1/rk3576_spl_loader_v1.09.107.bin)<br />**下载方式 2：** [百度网盘](https://pan.baidu.com/s/1Xo342SQDyKZb5xRiNAD-Dw?pwd=jevb)<br />进入目录：`115_DshanPI-A1-CM5资料/03_系统固件/00_loder引导文件/`<br />下载文件：`rk3576_spl_loader_v1.09.107.bin` |
 
 </FirmwareTable>
 
-Armbian 镜像校验文件：[SHA256SUMS](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.10.10-1/SHA256SUMS)。
+GitHub 版 Armbian 镜像的校验值见 [SHA256SUMS](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.12.01-1/SHA256SUMS)。清单中的旧文件名带有 `_ov13850`，请按桌面版或 CLI 版比对 SHA-256 值。
 
 ## 3. 解压并准备刷写
 
