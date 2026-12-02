@@ -11,7 +11,7 @@ import CM5PortPhoto from '@site/src/components/CM5PortPhoto';
 
 # 硬件连接
 
-以下实拍图均按 DshanPI A1 CM5 V1.2 底板正面展示：40 针排针朝上，双网口朝下。按所用外设选择接线，屏幕排线和串口排针请在开发板断电时连接。
+查找接口时，将 DshanPI A1 CM5 V1.2 底板正面朝上，40 针排针放在上方，双网口放在下方。连接屏幕排线、摄像头排线或串口排针前，请先断开开发板电源。
 
 ## 1. 用 FPC 排线连接 DSI 屏幕
 
@@ -136,5 +136,60 @@ import CM5PortPhoto from '@site/src/components/CM5PortPhoto';
 </figure>
 
 </details>
+
+## 可选拓展：接入三路 OV13850 摄像头 {#ov13850-wiring}
+
+:::warning 插拔摄像头排线前先断电
+如果开发板正在运行，先关机，拔下 12V 电源及连接电脑的 USB Type-C 线。确认底板 PWR 指示灯熄灭后，再打开卡扣、插入或拔出排线。
+:::
+
+**1. 找到底板上的三个摄像头座。** 将 40 针排针放在上方，沿核心板左边缘找到图 12 框出的三个短排线座。准备三个 OV13850 模组，每个模组各用一根排线。图 13 中，排线的右端已接到摄像头模组，左端用于连接底板。
+
+<div className={styles.pair}>
+<figure>
+<svg className={styles.cameraPhoto} viewBox="0 0 1200 840" role="img" aria-label="底板正面，40 针排针朝上。左侧放大窗显示核心板旁边的三个摄像头座">
+  <rect width="1200" height="840" fill="#fafbfc" />
+  <image href={require('./wiring/ov13850-sockets.webp').default} x="338" y="50" width="820" height="756" />
+  <path d="M298 171 L392 134 M298 629 L392 389" fill="none" stroke="#788b96" strokeWidth="4" />
+  <rect x="392" y="134" width="111" height="255" rx="8" fill="none" stroke="white" strokeWidth="10" />
+  <rect x="392" y="134" width="111" height="255" rx="8" fill="none" stroke="#087e86" strokeWidth="5" />
+  <svg x="38" y="154" width="260" height="500" viewBox="44 67 190 365">
+    <image href={require('./wiring/ov13850-sockets.webp').default} width="1000" height="922" />
+  </svg>
+  <rect x="38" y="154" width="260" height="500" fill="none" stroke="#087e86" strokeWidth="4" />
+</svg>
+<figcaption>图 12　底板正面与三个摄像头座的局部放大</figcaption>
+</figure>
+<figure>
+<img className={styles.cameraPhoto} src={require('./wiring/ov13850-camera-cables.webp').default} width="1200" height="840" alt="三个 OV13850 模组背面，三根排线的空闲端均露出蓝色补强面" loading="lazy" />
+<figcaption>图 13　摄像头模组背面，排线左端可见蓝色补强片</figcaption>
+</figure>
+</div>
+
+**2. 插好第一根排线。** 轻轻翻起一个底板摄像头座的黑色卡扣。捏住排线补强端，让**蓝色补强面朝向黑色卡扣**（图 14），另一面的**金属触点朝向座内成排的金属触点**（图 15）。对齐插槽，平直插到底。保持排线不动，均匀按下卡扣两端，直到两端都扣平。若一端翘起，重新打开卡扣，将排线插正后再扣。
+
+<div className={styles.pair}>
+<figure>
+<img className={styles.cameraPhoto} src={require('./wiring/ov13850-blue-side.webp').default} width="1080" height="650" alt="从卡扣侧看，蓝色补强片紧邻黑色卡扣" loading="lazy" />
+<figcaption>图 14　从卡扣侧看，蓝色补强面贴近黑色卡扣</figcaption>
+</figure>
+<figure>
+<img className={styles.cameraPhoto} src={require('./wiring/ov13850-contacts.webp').default} width="1080" height="650" alt="从同一插座的另一侧看，排线末端的金属触点朝向座内触点，下方空座可见一排金属触点" loading="lazy" />
+<figcaption>图 15　从另一侧看金属触点方向，可对照下方空座</figcaption>
+</figure>
+</div>
+
+**3. 接好另外两路。** 逐个打开剩余两个座的卡扣，分别按各自的卡扣方向插入排线并扣平。检查每个座口两端露出的补强片宽度是否一致（图 16）。三路接好后，按图 17 核对每根排线的两端各接到一个底板座和一个摄像头。
+
+<figure className={styles.uartFigure}>
+<img className={styles.cameraPhoto} src={require('./wiring/ov13850-latched.webp').default} width="1200" height="720" style={{maxWidth: 'min(100%, 36rem)'}} loading="lazy" alt="相邻的两个摄像头座，蓝色补强片的边缘分别与扣平的黑色卡扣平行" />
+<figcaption>图 16　卡扣两端均已扣平，蓝色边缘与卡扣平行</figcaption>
+</figure>
+<figure className={styles.uartFigure}>
+<img className={styles.cameraPhoto} src={require('./wiring/ov13850-three-cameras.webp').default} width="1740" height="962" loading="lazy" alt="三个 OV13850 模组连接到底板，一根排线向左跨过核心板，另外两根向右引出" />
+<figcaption>图 17　三路接线全景，一路向左引出，两路向右引出</figcaption>
+</figure>
+
+**4. 上电确认三路接口。** 接回 12V 电源。使用配套 Armbian 镜像时，在开发板终端运行 `dshanpi-capture --list`，确认 **CSI0、CSI1、CSI3** 三行的 `DEVICE` 列都有设备路径。然后按 [MIPI 摄像头图像采集](../AppDev/Vision/Camera.md) 逐路拍照，确认三个模组都能出图。
 
 下一步：[选择系统与下载镜像](01-Resources.md)。

@@ -52,7 +52,7 @@ import CM5FirmwareLink from '@site/src/components/CM5FirmwareLink';
 | **Armbian CLI 命令行版** | 通过终端或 SSH 管理设备、部署服务 | [下载 CLI 镜像（.img.xz）](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.12.01-1/Armbian-unofficial_2026.12.01-1_Dshanpi-a1-cm5_noble_vendor_6.1.115_cli.img.xz) · <CM5FirmwareLink version="cli" /> |
 | **Buildroot 系统** | 运行嵌入式应用，测试面向专用设备的固件 | <CM5FirmwareLink version="buildroot" /> |
 
-从 GitHub 下载 Armbian 后，使用本版本的 [SHA256SUMS](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.12.01-1/SHA256SUMS) 校验压缩包。清单中的旧文件名带有 `_ov13850`，请按桌面版或 CLI 版比对 SHA-256 值。下载 Buildroot 时，在网盘的 `03_系统固件/02_Buildroot系统/` 目录选择 `DshanPI_A1_CM5-buildroot.zip`。
+从 GitHub 下载 Armbian 后，使用本版本的 [SHA256SUMS](https://github.com/dshanpi/ArmBianOS/releases/download/dshanpi-a1-cm5-2026.12.01-1/SHA256SUMS) 校验压缩包。请按桌面版或 CLI 版比对 SHA-256 值。下载 Buildroot 时，在网盘的 `03_系统固件/02_Buildroot系统/` 目录选择 `DshanPI_A1_CM5-buildroot.zip`。
 
 ### Windows 刷机资料 {#flash-tools}
 

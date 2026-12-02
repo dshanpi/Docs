@@ -52,3 +52,11 @@
 .uartFigure > svg, .uartFigure > img { display: block; max-width: 100%; height: auto; }
 .uartFigure > svg { width: 100%; }
 .uartFigure figcaption { margin-top: .4rem; font-size: .9rem; }
+
+.cameraPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+}

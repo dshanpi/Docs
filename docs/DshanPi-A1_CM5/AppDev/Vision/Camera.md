@@ -8,6 +8,12 @@ slug: /DshanPi-A1_CM5/AppDev/Camera
 
 配套的 Armbian 正式版镜像已内置拍照工具 `dshanpi-capture`。若终端提示 `command not found`，请核对所用镜像。[Armbian 镜像与发布说明](https://github.com/dshanpi/ArmBianOS/releases/tag/dshanpi-a1-cm5-2026.12.01-1)
 
+![DshanPI A1 CM5 连接三个 OV13850 摄像头的全景，一根排线向左引出，另外两根向右引出](../../1-QuickStart/wiring/ov13850-three-cameras.webp)
+
+:::tip 摄像头接线
+上电前，可对照实拍图检查三个摄像头的接口位置、排线方向和卡扣状态。详见[《硬件连接》中的「接入三路 OV13850 摄像头」](../../1-QuickStart/HardwareConnections.md#ov13850-wiring)。
+:::
+
 ## 1. 查看三个摄像头接口
 
 OV13850 的图像经过 CSI 接收端和图像信号处理器（ISP），再由 Linux 提供采集节点。在板端终端列出三个接口：
@@ -98,7 +104,30 @@ port=CSI0
 
 实测使用一块接有三只 OV13850 的 DshanPI A1 CM5，在已安装 `dshanpi-capture` 的 Armbian 系统上逐路拍照。板端内核为 `6.1.115-vendor-rk3576-dshanpi-a1-cm5`。下表记录这套系统的采集结果，该版本的烧录与启动验证状态见上方发布说明。
 
-下表为实际生成的 JPEG 大小（字节）。照片大小随画面变化，复测时以能打开图片、分辨率正确为准。
+以下三张原图按第 2 节的默认模式逐路拍摄，分辨率均为 **2112 × 1568**。点击照片可查看原图。
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem'}}>
+  <figure style={{flex: '1 1 190px', margin: 0}}>
+    <a href={require('./ov13850/csi0.jpg').default}>
+      <img src={require('./ov13850/csi0.jpg').default} alt="CSI0 实拍：窗边墙面和顶部灯具" width="2112" height="1568" style={{width: '100%', height: 'auto'}} />
+    </a>
+    <figcaption>CSI0</figcaption>
+  </figure>
+  <figure style={{flex: '1 1 190px', margin: 0}}>
+    <a href={require('./ov13850/csi1.jpg').default}>
+      <img src={require('./ov13850/csi1.jpg').default} alt="CSI1 实拍：倾斜的窗框和窗外横梁" width="2112" height="1568" style={{width: '100%', height: 'auto'}} />
+    </a>
+    <figcaption>CSI1</figcaption>
+  </figure>
+  <figure style={{flex: '1 1 190px', margin: 0}}>
+    <a href={require('./ov13850/csi3.jpg').default}>
+      <img src={require('./ov13850/csi3.jpg').default} alt="CSI3 实拍：窗框上方的墙面和线缆" width="2112" height="1568" style={{width: '100%', height: 'auto'}} />
+    </a>
+    <figcaption>CSI3</figcaption>
+  </figure>
+</div>
+
+下表记录此前四种采集方式生成的 JPEG 大小（字节）。照片大小随画面变化，复测时以能打开图片、分辨率正确为准。
 
 | 接口 | 默认拍照（2112 × 1568） | 全分辨率（4224 × 3136） | 人像降噪（4224 × 3136） | GStreamer（2112 × 1568） |
 | --- | ---: | ---: | ---: | ---: |
