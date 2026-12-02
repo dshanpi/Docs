@@ -137,5 +137,75 @@ ffplay camera.mp4
 
 
 
-### 2.2 MIPI Camera（待更新）
+### 2.2 MIPI Camera {#22-mipi-camera}
+
+:::info 测试前准备
+
+请使用 DshanPi-A1 最新的 Armbian GNOME 桌面镜像（[GitHub 发布页](https://github.com/dshanpi/ArmBianOS/releases/tag/dshanpi-a1-2026.12.01-1) 或[百度网盘，提取码 `m423`](https://pan.baidu.com/s/1U3YbTjk5BUr7qVCCRld7yA?pwd=m423)）。开发板断电后，按[实物接线图](../../1-QuickStart/02-HardwareConnectionGuide.md#mipi-camera-installation)将 OV13850 接到 TF 卡座旁的 **MIPI CSI3/4** 接口。
+
+:::
+
+![OV13850 接线示意图：蓝色引线分别标出摄像头模块和 TF 卡座旁的 MIPI CSI3/4 接口](${images}/a1-ov13850-csi3-wiring-guide.webp)
+
+#### 使用测试命令拍摄图像
+
+在普通用户终端运行 `a1cam` 拍摄全分辨率 JPEG 照片，文件按拍摄时间命名并保存到主目录。
+
+```bash
+photo="$HOME/ov13850-$(date +%Y%m%d-%H%M%S).jpg"
+a1cam "$photo"
+file "$photo"
+```
+
+`file` 应显示 `JPEG` 和 `4224x3136`。拍摄后，`a1cam` 自动恢复到 2112 × 1568 预览模式。省略文件名时，照片保存在当前目录。
+
+#### 用 GStreamer 保存预览分辨率照片
+
+:::info
+
+如果尚未安装 GStreamer，请先按[安装 GStreamer 及 RTSP 插件](../part3-2/03-2-2_GStreamerVideoStreaming.md#21-安装-gstreamer-及-rtsp-插件)一节完成安装，再返回本节继续测试摄像头。
+
+:::
+
+以普通用户运行以下命令，连续采集 80 帧，让自动曝光和白平衡趋于稳定。最后一帧保存为 `~/ov13850-warm.jpg`，再次运行会覆盖该文件。
+
+```bash
+tmp=$(mktemp /dev/shm/ov13850-XXXXXX)
+gst-launch-1.0 -q \
+  v4l2src device=/dev/v4l/by-path/platform-rkisp-vir3-video-index0 io-mode=mmap num-buffers=80 \
+  ! 'video/x-raw,format=NV12,width=2112,height=1568' \
+  ! jpegenc quality=95 \
+  ! multifilesink location="$tmp" \
+  && mv "$tmp" "$HOME/ov13850-warm.jpg"
+```
+
+检查照片尺寸和 RKAIQ 服务状态，预期分别为 `2112x1568` 和 `active`。
+
+```bash
+file "$HOME/ov13850-warm.jpg"
+systemctl is-active rkaiq_3A.service
+```
+
+#### 查询 OV13850 设备节点
+
+下表列出 A1 测试板上的设备编号。编号可能随启动而变化，采集脚本请使用 `/dev/v4l/by-path/` 下的路径。
+
+| 功能 | 测试板上的设备 | 用途 |
+| --- | --- | --- |
+| ISP 主输出（`rkisp_mainpath`） | `/dev/v4l/by-path/platform-rkisp-vir3-video-index0` → `/dev/video22` | 获取经过 ISP 处理的图像，供本节两个拍照示例使用 |
+| ISP 辅输出（`rkisp_selfpath`） | `/dev/v4l/by-path/platform-rkisp-vir3-video-index1` → `/dev/video23` | 获取第二路 ISP 处理后的图像流 |
+| CSI 原始输出（`stream_cif_mipi_id0`） | `/dev/v4l/by-path/platform-rkcif-mipi-lvds3-video-index0` → `/dev/video11` | 读取 ISP 处理前的 10 位 Bayer 数据（`BG10`） |
+| OV13850 传感器（`m01_f_ov13850 3-0010`） | `/dev/v4l-subdev5` | 查询传感器格式和控制项 |
+| CSI 与 ISP 媒体拓扑 | `/dev/media1`（`rkcif-mipi-lvds3`）、`/dev/media2`（`rkisp0`） | 用 `media-ctl` 查看采集链路，测试板上的 ISP 子设备为 `/dev/v4l-subdev6` |
+| RKAIQ 统计与 ISP 参数 | `/dev/video28`（`rkisp-statistics`）、`/dev/video29`（`rkisp-input-params`） | 在 ISP 与 RKAIQ 之间传递统计数据和参数 |
+
+运行以下命令可查看当前开发板的 ISP 主输出节点、V4L2 设备和媒体拓扑。
+
+```bash
+readlink -f /dev/v4l/by-path/platform-rkisp-vir3-video-index0
+v4l2-ctl --list-devices
+for dev in /dev/media*; do
+  [ -c "$dev" ] && media-ctl -d "$dev" -p
+done
+```
 

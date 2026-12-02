@@ -104,6 +104,47 @@ flowchart TD
   <img src={require('./images/DSC04479.JPG').default} alt="安装完成" style={{maxWidth: '45%', borderRadius: '8px'}} />
 </div>
 
+### MIPI 摄像头模块安装 {#mipi-camera-installation}
+
+以下以 **DshanPi-A1** 和 **OV13850 摄像头模块**为例。使用配套的橙色定制 FPC 排线，排线上印有 `DshanPI-Camera41To22-FPC V1`。
+
+:::warning 断电后按 1 脚方向接线
+插拔排线前，先关闭开发板并拔下 Type-C 电源。定制 FPC 有固定的连接方向，**摄像头模块的 1 脚必须与排线的 1 脚对齐**。请按下图核对两端的朝向，再接通电源。
+:::
+
+**1. 连接摄像头模块端。** 将模块背面朝上，让 `CAM-OV13850-V1.0` 字样正对自己、排线座位于字样下方。按图 2 核对两个红箭头：上箭头指向模块的 1 脚，下箭头指向 FPC 的 1 脚，两者都在图中右侧。打开模块端卡扣，保持两处 1 脚对齐，将排线平直插到底，再合上卡扣。
+
+<div className="row">
+  <figure className="col col--6" style={{margin: '0 0 1rem'}}>
+    <img src={require('./images/a1-ov13850-module-cable.webp').default} alt="OV13850 模块背面已接上橙色定制 FPC，另一端留给开发板" loading="lazy" />
+    <figcaption>图 1　摄像头模块与配套的定制排线</figcaption>
+  </figure>
+  <figure className="col col--6" style={{margin: '0 0 1rem'}}>
+    <img src={require('./images/a1-ov13850-module-pin1.webp').default} alt="两个红箭头上下对齐，上方标出模块排线座右端的 1 脚，下方标出排线右侧的 1 脚" loading="lazy" />
+    <figcaption>图 2　模块 1 脚与 FPC 1 脚在插座同一侧</figcaption>
+  </figure>
+</div>
+
+**2. 连接开发板端。** 将开发板翻到背面，找到 **TF 卡座旁**标有 `MIPI CSI3/4` 的插座。打开卡扣，将排线另一端印有白色型号字样的一面朝向自己，使排线 1 脚位于**靠近 TF 卡座的一侧**（图 3 红箭头处）。对齐座口，平直插入，再扣好卡扣。
+
+<figure style={{maxWidth: '34rem', margin: '0 0 1rem'}}>
+  <img src={require('./images/a1-ov13850-board-pin1.webp').default} alt="开发板背面，定制 FPC 插入 MIPI CSI3/4 插座，红箭头指向靠 TF 卡座一侧的 1 脚" loading="lazy" />
+  <figcaption>图 3　板端插接方向，排线上的白色型号字样可见</figcaption>
+</figure>
+
+**3. 上电前核对接线。** 对照图 4 检查排线两端分别接在模块和 `MIPI CSI3/4` 插座中。确认排线两端都已插正、卡扣已扣平，再接回电源。图 5 展示镜头朝上时的走线。
+
+<div className="row">
+  <figure className="col col--6" style={{margin: '0 0 1rem'}}>
+    <img src={require('./images/a1-ov13850-board-overview.webp').default} alt="A1 开发板背面全景，排线从 TF 卡座旁的 CSI 接口引出，连到 OV13850 模块背面" loading="lazy" />
+    <figcaption>图 4　开发板背面与摄像头模块的完整接线</figcaption>
+  </figure>
+  <figure className="col col--6" style={{margin: '0 0 1rem'}}>
+    <img src={require('./images/a1-ov13850-lens-overview.webp').default} alt="镜头朝上，橙色排线从开发板边缘伸出并连接摄像头模块" loading="lazy" />
+    <figcaption>图 5　镜头朝上时的安装效果</figcaption>
+  </figure>
+</div>
+
 ### 散热器安装
 
 为保证高性能运行时的稳定性，建议安装主动散热器。
